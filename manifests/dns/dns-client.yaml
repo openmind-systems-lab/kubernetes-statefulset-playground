@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: dns-client
+  namespace: statefulset-playground
+  labels:
+    app.kubernetes.io/name: dns-client
+spec:
+  containers:
+    - name: dns-client
+      image: busybox:1.36
+      command:
+        - /bin/sh
+        - -c
+        - sleep 3600
+  restartPolicy: Never
